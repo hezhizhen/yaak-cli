@@ -9,7 +9,7 @@ import (
 
 func writeFile(writePath, contents string) {
 	CheckError(os.MkdirAll(path.Dir(writePath), 0755))
-	CheckError(os.WriteFile(writePath, []byte(contents), 0755))
+	CheckError(os.WriteFile(writePath, []byte(contents), 0644))
 }
 
 func readFile(path string) string {

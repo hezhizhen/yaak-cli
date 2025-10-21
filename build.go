@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 )
 
-func ESLintBuildOptions(pluginDir string) api.BuildOptions {
+func ESBuildOptions(pluginDir string) api.BuildOptions {
 	srcPath := filepath.Join(pluginDir, "src", "index.ts")
 	outPath := filepath.Join(pluginDir, "build", "index.js")
 	return api.BuildOptions{
@@ -27,5 +27,8 @@ func BuildPlugin(dir string) {
 
 	pterm.Info.Printf("Building plugin %s...\n", dir)
 
-	api.Build(ESLintBuildOptions(dir))
+	result := api.Build(ESBuildOptions(dir))
+	if len(result.Errors) > 0 {
+		ExitError("Build failed")
+	}
 }

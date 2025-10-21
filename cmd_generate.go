@@ -19,7 +19,7 @@ var generateCmd = &cobra.Command{
 		CheckError(err)
 
 		if fileExists(pluginDir) {
-			returnError("")
+			ExitError("Directory already exists: " + pluginDir)
 		}
 
 		pterm.Println("Generating plugin to:", pterm.Magenta(pluginDir))
@@ -50,8 +50,4 @@ func runCmd(dir, cmd string, args ...string) {
 	c.Stderr = os.Stderr
 	CheckError(c.Start())
 	CheckError(c.Wait())
-}
-
-func returnError(msg string) {
-	pterm.Println(pterm.Red(msg))
 }

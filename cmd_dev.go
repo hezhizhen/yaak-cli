@@ -27,10 +27,9 @@ var devCmd = &cobra.Command{
 
 		fmt.Printf("Watching %s...\n", pluginDir)
 
-		ctx, errors := api.Context(ESLintBuildOptions(pluginDir))
+		ctx, errors := api.Context(ESBuildOptions(pluginDir))
 		if errors != nil {
-			println("Failed to create esbuild context")
-			os.Exit(1)
+			ExitError("Failed to create esbuild context")
 		}
 
 		err = ctx.Watch(api.WatchOptions{})

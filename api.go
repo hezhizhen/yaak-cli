@@ -42,7 +42,6 @@ func SendAPIRequest(r *http.Request) []byte {
 	}
 
 	r.Header.Set("X-Yaak-Session", token)
-	r.Header.Set("User-Agent", fmt.Sprintf("YaakCli/%s (%s)", CLIVersion, GetUAPlatform()))
 
 	resp, err := YaakHttpClient.Do(r)
 	CheckError(err)
@@ -67,7 +66,7 @@ func SendAPIRequest(r *http.Request) []byte {
 
 	message := resp.Header.Get("X-Cli-Message")
 	if message != "" {
-		pterm.Info.Printf(message)
+		pterm.Info.Printf("%s\n", message)
 	}
 
 	return body

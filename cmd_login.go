@@ -90,7 +90,6 @@ var loginCmd = &cobra.Command{
 
 		if !open {
 			os.Exit(0)
-			return
 		}
 
 		// Set up a signal handler to gracefully shut down the server
